@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Fortaleza Digital — Seguridad Informática</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090f;
+    --bg2: #0d1117;
+    --bg3: #111827;
+    --surface: #161d2e;
+    --surface2: #1e2a3f;
+    --border: rgba(99,131,196,0.18);
+    --accent: #4f8ef7;
+    --accent2: #00d4aa;
+    --accent3: #f7934f;
+    --danger: #f7534f;
+    --text: #e8edf5;
+    --text2: #8fa4c8;
+    --text3: #4a5d7a;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRID BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(7,9,15,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .nav-logo .shield-icon {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    clip-path: polygon(50% 0%, 100% 20%, 100% 60%, 50% 100%, 0% 60%, 0% 20%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); background: rgba(79,142,247,0.1); }
+
+  .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text2); border-radius: 2px; transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(79,142,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.3);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--accent); }
+  .hero h1 em { font-style: normal; color: var(--accent2); }
+
+  .hero-sub {
+    color: var(--text2);
+    font-size: 1.15rem;
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(79,142,247,0.35);
+  }
+
+  .btn-primary:hover { box-shadow: 0 8px 32px rgba(79,142,247,0.5); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: rgba(99,131,196,0.4); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .hero-stats div { text-align: center; }
+  .hero-stats strong { display: block; font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+  .hero-stats span { font-size: 0.78rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+  }
+
+  .section-desc {
+    color: var(--text2);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 2rem;
+  }
+
+  /* CARDS GRID */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: rgba(79,142,247,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .icon-blue { background: rgba(79,142,247,0.15); }
+  .icon-green { background: rgba(0,212,170,0.12); }
+  .icon-orange { background: rgba(247,147,79,0.12); }
+  .icon-red { background: rgba(247,83,79,0.12); }
+  .icon-purple { background: rgba(167,139,250,0.12); }
+
+  .card h3 {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .card p {
+    color: var(--text2);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .card .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+
+  .tag-blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+  .tag-green { background: rgba(0,212,170,0.12); color: var(--accent2); }
+  .tag-orange { background: rgba(247,147,79,0.12); color: var(--accent3); }
+  .tag-red { background: rgba(247,83,79,0.15); color: var(--danger); }
+
+  /* DEFENSE SPLIT */
+  .defense-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .defense-card {
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .defense-card.activa { background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(79,142,247,0.03)); }
+  .defense-card.pasiva { background: linear-gradient(135deg, rgba(0,212,170,0.07), rgba(0,212,170,0.02)); }
+
+  .defense-card .big-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .defense-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .defense-card.activa h3 { color: var(--accent); }
+  .defense-card.pasiva h3 { color: var(--accent2); }
+
+  .defense-card p { color: var(--text2); font-size: 0.92rem; margin-bottom: 1rem; }
+
+  .defense-card ul { list-style: none; }
+  .defense-card ul li {
+    font-size: 0.88rem;
+    color: var(--text2);
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .defense-card ul li::before {
+    content: '→';
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .defense-card.activa ul li::before { color: var(--accent); }
+  .defense-card.pasiva ul li::before { color: var(--accent2); }
+
+  /* MALWARE TABLE */
+  .malware-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+  }
+
+  .malware-table th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .malware-table td {
+    padding: 16px;
+    font-size: 0.88rem;
+    color: var(--text2);
+    border-bottom: 1px solid rgba(99,131,196,0.08);
+    vertical-align: top;
+  }
+
+  .malware-table tr:hover td { background: rgba(79,142,247,0.04); }
+  .malware-table td:first-child { color: var(--text); font-weight: 500; }
+
+  .malware-table .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    background: rgba(79,142,247,0.1);
+    border-radius: 100px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .malware-table .ext-link:hover { background: rgba(79,142,247,0.22); }
+
+  /* CHECKLIST */
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  .checklist li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .checklist li:hover { border-color: rgba(0,212,170,0.3); }
+
+  .check-num {
+    width: 28px; height: 28px;
+    background: rgba(0,212,170,0.12);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent2);
+    flex-shrink: 0;
+    font-family: var(--font-head);
+  }
+
+  .checklist li h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .checklist li p { font-size: 0.82rem; color: var(--text2); }
+
+  /* ACTORS */
+  .actors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .actor-card {
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .actor-card.hacker { background: linear-gradient(135deg, rgba(79,142,247,0.07), transparent); }
+  .actor-card.cracker { background: linear-gradient(135deg, rgba(247,83,79,0.07), transparent); }
+
+  .actor-card .actor-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .actor-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .actor-card.hacker h3 { color: var(--accent); }
+  .actor-card.cracker h3 { color: var(--danger); }
+
+  .actor-card p { color: var(--text2); font-size: 0.9rem; }
+
+  /* SOCIAL ENG */
+  .social-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .social-card:hover { border-color: rgba(247,147,79,0.3); transform: translateX(4px); }
+
+  .social-icon {
+    font-size: 1.8rem;
+    width: 52px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .social-card h4 {
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+  }
+
+  .social-card p { font-size: 0.85rem; color: var(--text2); margin-bottom: 8px; }
+
+  /* ARSENAL */
+  .arsenal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .arsenal-card:hover { border-color: rgba(79,142,247,0.4); transform: translateY(-4px); }
+
+  .arsenal-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .arsenal-card h3 {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .arsenal-card p { font-size: 0.85rem; color: var(--text2); }
+
+  /* HUMAN FACTOR */
+  .factor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .factor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .factor-card .ficon { font-size: 1.5rem; flex-shrink: 0; }
+  .factor-card h4 { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .factor-card p { font-size: 0.83rem; color: var(--text2); }
+
+  /* RECURSOS */
+  .recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .recurso-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-decoration: none;
+    transition: border-color 0.3s, transform 0.2s;
+    display: block;
+  }
+
+  .recurso-card:hover { border-color: rgba(79,142,247,0.4); transform: translateY(-3px); }
+  .recurso-card h4 { color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+  .recurso-card p { font-size: 0.85rem; color: var(--text2); }
+  .recurso-card .recurso-url { font-size: 0.75rem; color: var(--text3); margin-top: 8px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text3);
+    font-size: 0.82rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer strong { color: var(--text2); }
+
+  /* ALERT BOX */
+  .alert {
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .alert-warning {
+    background: rgba(247,147,79,0.08);
+    border: 1px solid rgba(247,147,79,0.25);
+    color: #e8b87a;
+  }
+
+  .alert-info {
+    background: rgba(79,142,247,0.07);
+    border: 1px solid rgba(79,142,247,0.2);
+    color: var(--text2);
+  }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(79,142,247,0.04);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-block p { color: var(--text2); font-style: italic; font-size: 1.05rem; }
+  .quote-block cite { color: var(--text3); font-size: 0.8rem; display: block; margin-top: 6px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: rgba(7,9,15,0.97); padding: 1rem; gap: 4px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .defense-grid, .actors-grid, .factor-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .hero h1 { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <div class="shield-icon"></div>
+    Fortaleza Digital
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#naturaleza">La Red</a></li>
+    <li><a href="#defensa">Defensa</a></li>
+    <li><a href="#malware">Malware</a></li>
+    <li><a href="#ingenieria">Ing. Social</a></li>
+    <li><a href="#actores">Actores</a></li>
+    <li><a href="#arsenal">Arsenal</a></li>
+    <li><a href="#prevencion">Prevención</a></li>
+    <li><a href="#recursos">Recursos</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-badge">📘 Módulo educativo · Seguridad informática</div>
+  <h1>La <span>Fortaleza</span><br><em>Digital</em></h1>
+  <p class="hero-sub">Protegiendo tu mundo en un entorno de riesgos constantes. Normas, herramientas y estrategias para una navegación segura.</p>
+  <div class="hero-cta">
+    <a href="#naturaleza" class="btn btn-primary">Empezar a aprender →</a>
+    <a href="#malware" class="btn btn-ghost">Ver amenazas</a>
+  </div>
+  <div class="hero-stats">
+    <div><strong>7</strong><span>Tipos de malware</span></div>
+    <div><strong>5</strong><span>Hábitos esenciales</span></div>
+    <div><strong>3</strong><span>Capas de defensa</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NATURALEZA DE LA RED -->
+<section id="naturaleza" class="reveal">
+  <div class="section-label">01 · La naturaleza de la red</div>
+  <h2 class="section-title">Internet: herramienta<br>e indispensable riesgo</h2>
+  <p class="section-desc">Navegar sin conocimiento expone datos y sistemas. El objetivo es utilizar la tecnología minimizando la exposición a peligros.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon icon-blue">🌐</div>
+      <span class="tag tag-blue">La herramienta</span>
+      <h3>Internet es indispensable</h3>
+      <p>Conecta personas, negocios y servicios a escala global. Su uso requiere conocimiento para aprovecharla de forma segura.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-red">⚠️</div>
+      <span class="tag tag-red">El riesgo</span>
+      <h3>Navegar sin precaución</h3>
+      <p>Expone datos personales, contraseñas y sistemas a actores maliciosos que buscan aprovecharse de los usuarios menos preparados.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-green">🎯</div>
+      <span class="tag tag-green">El objetivo</span>
+      <h3>Minimizar la exposición</h3>
+      <p>Aprender a utilizar la tecnología reduciendo al máximo los vectores de ataque mediante buenas prácticas y herramientas adecuadas.</p>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top: 2.5rem;">
+    <p>"La seguridad no es un producto, es un proceso continuo."</p>
+    <cite>— Bruce Schneier, criptógrafo y experto en seguridad</cite>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ESTRATEGIA DE DEFENSA -->
+<section id="defensa" class="reveal">
+  <div class="section-label">02 · Estrategia de defensa</div>
+  <h2 class="section-title">Dos líneas<br>de protección</h2>
+  <p class="section-desc">Una defensa completa combina acciones preventivas antes del ataque y medidas de recuperación después de él.</p>
+
+  <div class="defense-grid">
+    <div class="defense-card activa">
+      <span class="big-icon">🛡️</span>
+      <h3>Seguridad Activa</h3>
+      <p>Acciones para proteger el ordenador y su contenido <strong style="color:var(--text)">antes de que ocurra el daño</strong>. Se adelanta al ataque.</p>
+      <ul>
+        <li>Antivirus y antimalware en tiempo real</li>
+        <li>Firewall (cortafuegos) perimetral</li>
+        <li>Actualizaciones de sistema y software</li>
+        <li>Contraseñas robustas y únicas</li>
+        <li>Autenticación en dos factores (2FA)</li>
+      </ul>
+    </div>
+    <div class="defense-card pasiva">
+      <span class="big-icon">🧰</span>
+      <h3>Seguridad Pasiva</h3>
+      <p>Medidas para <strong style="color:var(--text)">minimizar el impacto</strong> una vez que el ataque ha ocurrido. Limita el daño.</p>
+      <ul>
+        <li>Copias de seguridad (backups) regulares</li>
+        <li>Particionado del disco duro</li>
+        <li>Planes de recuperación de datos</li>
+        <li>Imágenes del sistema operativo</li>
+        <li>Sistemas RAID para redundancia</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-info" style="margin-top: 2rem;">
+    <span>💡</span>
+    <div><strong style="color:var(--text)">Regla 3-2-1 de los backups:</strong> mantén 3 copias de tus datos, en 2 soportes diferentes, con 1 copia fuera de tu ubicación principal (por ejemplo, en la nube).</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MALWARE -->
+<section id="malware" class="reveal">
+  <div class="section-label">03 · El bestiario digital</div>
+  <h2 class="section-title">Tipos de malware:<br>infección, espionaje y extorsión</h2>
+  <p class="section-desc">Conoce las amenazas por su nombre. Cada tipo de software malicioso funciona de forma diferente y requiere una respuesta distinta.</p>
+
+  <div class="alert alert-warning">
+    <span>🔴</span>
+    <div>Los siguientes enlaces llevan a páginas de investigación y divulgación. Nunca descargues muestras de malware sin entorno de laboratorio controlado.</div>
+  </div>
+
+  <table class="malware-table">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Cómo actúa</th>
+        <th>Ejemplo real</th>
+        <th>Más info</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🦠 Virus</td>
+        <td>Código dañino que se instala sin permiso y puede autorreplicarse adjuntándose a ficheros legítimos.</td>
+        <td>ILOVEYOU (2000) — destruyó archivos en 50 millones de PCs</td>
+        <td><a href="https://www.incibe.es/ciudadania/blog/virus-informatico" target="_blank" class="ext-link">INCIBE ↗</a></td>
+      </tr>
+      <tr>
+        <td>🐛 Gusano</td>
+        <td>Se reproduce incansablemente a través de la red sin necesitar un archivo huésped, hasta desbordar la memoria.</td>
+        <td>WannaCry (2017) — infectó 200.000 equipos en 150 países</td>
+        <td><a href="https://www.ccn-cert.cni.es/es/glosario-de-terminos/glosario-de-terminos.html" target="_blank" class="ext-link">CCN-CERT ↗</a></td>
+      </tr>
+      <tr>
+        <td>🪄 Troyano</td>
+        <td>Se camufla dentro de programas inofensivos. Abre una puerta trasera en el sistema sin que el usuario lo sepa.</td>
+        <td>Zeus Trojan — robó credenciales bancarias de millones de usuarios</td>
+        <td><a href="https://www.europol.europa.eu/crime-areas/cybercrime" target="_blank" class="ext-link">Europol ↗</a></td>
+      </tr>
+      <tr>
+        <td>👁️ Spyware / Keylogger</td>
+        <td>Recopila información y registra cada pulsación del teclado para robar contraseñas y datos privados.</td>
+        <td>FinFisher — usado para vigilancia gubernamental masiva</td>
+        <td><a href="https://www.osi.es/es/actualidad/avisos-seguridad" target="_blank" class="ext-link">OSI ↗</a></td>
+      </tr>
+      <tr>
+        <td>🔒 Ransomware</td>
+        <td>Cifra el disco duro o bloquea el sistema completo para exigir un pago (rescate) a cambio de la clave.</td>
+        <td>LockBit (activo) — principal amenaza ransomware a nivel mundial</td>
+        <td><a href="https://www.nomoreransom.org/es/index.html" target="_blank" class="ext-link">NoMoreRansom ↗</a></td>
+      </tr>
+      <tr>
+        <td>📢 Adware / Hijacker</td>
+        <td>Muestra publicidad invasiva y modifica el navegador (página de inicio, buscador) sin consentimiento del usuario.</td>
+        <td>Superfish — preinstalado en portátiles Lenovo en 2015</td>
+        <td><a href="https://www.osi.es/es/adware" target="_blank" class="ext-link">OSI ↗</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- INGENIERÍA SOCIAL -->
+<section id="ingenieria" class="reveal">
+  <div class="section-label">04 · Ingeniería social</div>
+  <h2 class="section-title">El error humano:<br>el eslabón más débil</h2>
+  <p class="section-desc">Ataques que no buscan fallos técnicos, sino manipular al usuario para que entregue información o cometa errores.</p>
+
+  <div class="grid-2" style="margin-bottom: 1.25rem;">
+    <div class="social-card">
+      <div class="social-icon">🎣</div>
+      <div>
+        <span class="tag tag-red" style="margin-bottom: 8px;">Alta frecuencia</span>
+        <h4>Phishing / Pharming</h4>
+        <p>Suplantación de identidad mediante correos o webs falsas que imitan a bancos o servicios populares para robar tus credenciales de acceso.</p>
+        <a href="https://www.osi.es/es/phishing" target="_blank" class="ext-link">Ver ejemplos reales en OSI ↗</a>
+      </div>
+    </div>
+    <div class="social-card">
+      <div class="social-icon">📰</div>
+      <div>
+        <span class="tag tag-orange">Desinformación</span>
+        <h4>Hoax (Bulos)</h4>
+        <p>Noticias falsas diseñadas para propagarse viralmente y recopilar direcciones de email. Explotan el miedo, la curiosidad o la generosidad.</p>
+        <a href="https://maldita.es" target="_blank" class="ext-link">Verificar bulos en Maldita.es ↗</a>
+      </div>
+    </div>
+    <div class="social-card">
+      <div class="social-icon">📧</div>
+      <div>
+        <span class="tag tag-blue">Muy común</span>
+        <h4>Spam</h4>
+        <p>Correo basura masivo que puede incluir publicidad no solicitada, intentos de fraude o archivos adjuntos maliciosos camuflados.</p>
+        <a href="https://www.incibe.es/ciudadania/blog/spam" target="_blank" class="ext-link">Guía anti-spam INCIBE ↗</a>
+      </div>
+    </div>
+    <div class="social-card">
+      <div class="social-icon">📱</div>
+      <div>
+        <span class="tag tag-red">Creciente</span>
+        <h4>Smishing / Vishing</h4>
+        <p>Phishing por SMS (smishing) o llamadas telefónicas (vishing) haciéndose pasar por entidades bancarias, AEAT o servicios de mensajería.</p>
+        <a href="https://www.osi.es/es/smishing" target="_blank" class="ext-link">Ejemplos reales OSI ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-warning">
+    <span>⚡</span>
+    <div><strong style="color:var(--text)">Regla de oro:</strong> ningún banco, administración pública ni empresa legítima te pedirá nunca tu contraseña completa, PIN o datos de tarjeta por email, SMS o teléfono.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACTORES -->
+<section id="actores" class="reveal">
+  <div class="section-label">05 · Actores de la red</div>
+  <h2 class="section-title">Hacker vs. Cracker:<br>no son lo mismo</h2>
+  <p class="section-desc">El término "hacker" es frecuentemente mal utilizado. Conocer la diferencia entre ambos perfiles es fundamental.</p>
+
+  <div class="actors-grid">
+    <div class="actor-card hacker">
+      <span class="actor-icon">🤍</span>
+      <h3>Hacker</h3>
+      <p>Experto informático cuyo objetivo es superar sistemas por desafío intelectual o para realizar auditorías de seguridad. Pueden ser completamente éticos (<strong style="color:var(--text)">White Hat</strong>) y trabajan para mejorar la seguridad.</p>
+      <br>
+      <a href="https://www.incibe.es/empresas/blog/hacking-etico-que-es-y-como-funciona" target="_blank" class="ext-link" style="margin-top: 0.5rem; display: inline-flex;">Sobre hacking ético ↗</a>
+    </div>
+    <div class="actor-card cracker">
+      <span class="actor-icon">🖤</span>
+      <h3>Cracker</h3>
+      <p>El "pirata" informático. Su objetivo es dañar sistemas, romper medidas de seguridad o robar licencias y datos para uso ilegal (<strong style="color:var(--text)">Black Hat</strong>). Su actividad es delictiva.</p>
+      <br>
+      <a href="https://www.europol.europa.eu/crime-areas/cybercrime" target="_blank" class="ext-link" style="margin-top: 0.5rem; display: inline-flex;">Ciberdelincuencia Europol ↗</a>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start;">
+    <span style="font-size: 1.5rem;">🎩</span>
+    <div>
+      <h4 style="font-weight: 600; margin-bottom: 4px;">Los sombreros del hacking</h4>
+      <p style="font-size: 0.88rem; color: var(--text2);">
+        <strong style="color:var(--text)">White Hat</strong> — Hacker ético contratado para encontrar vulnerabilidades antes que los malos. ·
+        <strong style="color:var(--accent3)">Grey Hat</strong> — Opera en zona gris: sin permiso pero sin daño declarado. ·
+        <strong style="color:var(--danger)">Black Hat</strong> — Actúa ilegalmente con fines delictivos o de sabotaje.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARSENAL DE SOFTWARE -->
+<section id="arsenal" class="reveal">
+  <div class="section-label">06 · El arsenal de software</div>
+  <h2 class="section-title">Herramientas de<br>protección activa</h2>
+  <p class="section-desc">Las tres capas de software que forman la base de cualquier sistema de defensa informática.</p>
+
+  <div class="grid-3">
+    <div class="arsenal-card">
+      <span class="arsenal-emoji">🧱</span>
+      <h3>Firewall (Cortafuegos)</h3>
+      <p>Filtra el tráfico de red entrante y saliente, autorizando o bloqueando accesos según reglas predefinidas. Primera línea de defensa perimetral.</p>
+      <br>
+      <a href="https://www.incibe.es/ciudadania/blog/que-es-un-firewall" target="_blank" class="ext-link" style="display: inline-flex; margin: 0 auto;">Aprender más ↗</a>
+    </div>
+    <div class="arsenal-card">
+      <span class="arsenal-emoji">🔬</span>
+      <h3>Antivirus</h3>
+      <p>Analiza archivos y procesos en tiempo real para detectar y eliminar código malicioso antes de que infecte el sistema.</p>
+      <br>
+      <a href="https://www.av-test.org/es/antivirus/" target="_blank" class="ext-link" style="display: inline-flex; margin: 0 auto;">Comparativa AV-TEST ↗</a>
+    </div>
+    <div class="arsenal-card">
+      <span class="arsenal-emoji">🪪</span>
+      <h3>Certificados Digitales</h3>
+      <p>Garantizan la autenticación de identidad y el cifrado de las comunicaciones. Visibles en la barra de direcciones como el candado HTTPS.</p>
+      <br>
+      <a href="https://www.sede.fnmt.gob.es/certificados" target="_blank" class="ext-link" style="display: inline-flex; margin: 0 auto;">FNMT España ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PREVENCIÓN -->
+<section id="prevencion" class="reveal">
+  <div class="section-label">07 · Tácticas de prevención</div>
+  <h2 class="section-title">El protocolo de<br>hábitos seguros</h2>
+  <p class="section-desc">Cinco hábitos fundamentales que cualquier usuario debe aplicar para protegerse en el entorno digital.</p>
+
+  <ul class="checklist">
+    <li>
+      <div class="check-num">01</div>
+      <div>
+        <h4>Actualizaciones constantes</h4>
+        <p>Mantén el S.O. y el antivirus siempre al día. Las actualizaciones cierran brechas de seguridad conocidas que los atacantes explotan activamente.</p>
+      </div>
+    </li>
+    <li>
+      <div class="check-num">02</div>
+      <div>
+        <h4>Contraseñas robustas y únicas</h4>
+        <p>Usa combinaciones de mayúsculas, números y símbolos. Nunca reutilices la misma contraseña en varios sitios. Considera un gestor de contraseñas.</p>
+      </div>
+    </li>
+    <li>
+      <div class="check-num">03</div>
+      <div>
+        <h4>Backups regulares (regla 3-2-1)</h4>
+        <p>La única defensa real contra la pérdida total de datos. Si te cifran el disco con ransomware, tu backup es tu salvavidas.</p>
+      </div>
+    </li>
+    <li>
+      <div class="check-num">04</div>
+      <div>
+        <h4>Wi-Fi seguro</h4>
+        <p>Evita las redes abiertas: el tráfico puede ser interceptado fácilmente. Si necesitas usarlas, utiliza una VPN para cifrar tus comunicaciones.</p>
+      </div>
+    </li>
+    <li>
+      <div class="check-num">05</div>
+      <div>
+        <h4>Descargas responsables</h4>
+        <p>No descargues ni ejecutes archivos de fuentes desconocidas. Los troyanos y el adware se distribuyen principalmente a través de software pirata.</p>
+      </div>
+    </li>
+    <li>
+      <div class="check-num">+</div>
+      <div>
+        <h4>Identidad y huella digital</h4>
+        <p>No entregues datos personales sin necesidad. Piensa antes de publicar: lo que subes a Internet puede permanecer ahí para siempre.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- FACTOR HUMANO -->
+<section id="factor" class="reveal">
+  <div class="section-label">08 · El factor humano</div>
+  <h2 class="section-title">Más allá de la pantalla:<br>salud integral en la red</h2>
+  <p class="section-desc">La seguridad digital tiene también dimensiones físicas, mentales, sociales y legales que debemos considerar.</p>
+
+  <div class="factor-grid">
+    <div class="factor-card">
+      <span class="ficon">🪑</span>
+      <div>
+        <h4>Salud física</h4>
+        <p>Ergonomía para evitar lesiones posturales. Pausas activas, configuración correcta del puesto de trabajo y control del tiempo de pantalla.</p>
+      </div>
+    </div>
+    <div class="factor-card">
+      <span class="ficon">🧠</span>
+      <div>
+        <h4>Salud mental</h4>
+        <p>Prevención de adicciones digitales, ansiedad y depresión asociadas al uso excesivo de redes sociales y dispositivos.</p>
+      </div>
+    </div>
+    <div class="factor-card">
+      <span class="ficon">👥</span>
+      <div>
+        <h4>Seguridad social</h4>
+        <p>Protección contra ciberacoso (<em>bullying</em> online), <em>sexting</em> no consentido y otras amenazas a la intimidad y privacidad.</p>
+      </div>
+    </div>
+    <div class="factor-card">
+      <span class="ficon">⚖️</span>
+      <div>
+        <h4>Marco legal</h4>
+        <p>Derecho a la propia imagen, privacidad y datos personales. RGPD y Ley Orgánica de Protección de Datos (LOPDGDD) en España.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RECURSOS OFICIALES -->
+<section id="recursos" class="reveal">
+  <div class="section-label">09 · Recursos oficiales</div>
+  <h2 class="section-title">Dónde acudir<br>cuando necesitas ayuda</h2>
+  <p class="section-desc">Organismos oficiales españoles y europeos de referencia en ciberseguridad. Todos son gratuitos y fiables.</p>
+
+  <div class="recursos-grid">
+    <a href="https://www.incibe.es" target="_blank" class="recurso-card">
+      <h4>INCIBE</h4>
+      <p>Instituto Nacional de Ciberseguridad. Recursos, formación, alertas y línea de ayuda gratuita para ciudadanos y empresas.</p>
+      <div class="recurso-url">incibe.es · Tel: 017</div>
+    </a>
+    <a href="https://www.osi.es" target="_blank" class="recurso-card">
+      <h4>OSI — Oficina de Seguridad del Internauta</h4>
+      <p>Herramientas prácticas, guías y avisos de seguridad actualizados para navegar de forma segura.</p>
+      <div class="recurso-url">osi.es</div>
+    </a>
+    <a href="https://www.ccn-cert.cni.es" target="_blank" class="recurso-card">
+      <h4>CCN-CERT</h4>
+      <p>Centro Criptológico Nacional. Alertas de seguridad y guías técnicas para administraciones y organismos públicos.</p>
+      <div class="recurso-url">ccn-cert.cni.es</div>
+    </a>
+    <a href="https://www.europol.europa.eu/crime-areas/cybercrime" target="_blank" class="recurso-card">
+      <h4>Europol — Ciberdelincuencia</h4>
+      <p>Centro Europeo de Ciberdelincuencia (EC3). Estadísticas y recursos sobre amenazas a escala europea.</p>
+      <div class="recurso-url">europol.europa.eu</div>
+    </a>
+    <a href="https://www.nomoreransom.org/es/index.html" target="_blank" class="recurso-card">
+      <h4>No More Ransom</h4>
+      <p>Herramientas gratuitas para descifrar archivos bloqueados por ransomware. Iniciativa conjunta Europol + empresas de seguridad.</p>
+      <div class="recurso-url">nomoreransom.org</div>
+    </a>
+    <a href="https://maldita.es" target="_blank" class="recurso-card">
+      <h4>Maldita.es</h4>
+      <p>Verificación de bulos, fake news y desinformación. Esencial para combatir la ingeniería social basada en hoaxes.</p>
+      <div class="recurso-url">maldita.es</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Material educativo elaborado a partir de <strong>Cyber Defense Protocol</strong> · Seguridad Informática</p>
+  <p style="margin-top: 6px;">Recursos externos: <strong>INCIBE · OSI · CCN-CERT · Europol · NoMoreRansom</strong></p>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
